@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MurciaSalud: accessibility review — Patrícia Magrinho</title>
+<meta name="description" content="Sample accessibility review of the MurciaSalud home page: five WCAG 2.1 failures, with evidence and suggested code, and six recommendations.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://pim-ux.github.io/Murciasaludes-Report/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MurciaSalud: accessibility review">
+<meta property="og:description" content="Sample accessibility review of the MurciaSalud home page: five WCAG 2.1 failures, with evidence and suggested code, and six recommendations.">
+<meta property="og:url" content="https://pim-ux.github.io/Murciasaludes-Report/">
+<style>
+@font-face{font-family:AHN;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:AHN;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:AHN;font-weight:800;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--page:#EEF1F5;--text:#0D1B2A;--muted:#3C4A5C;--link:#0D1B2A;--border:#687587;--surface:#fff;--code:#EEF1F5;--focus:#0D1B2A}
+@media (prefers-color-scheme:dark){:root{--page:#0B1622;--text:#F2F5F8;--muted:#B3C0CF;--link:#FFD23F;--border:#7D8DA0;--surface:#172A40;--code:#0B1622;--focus:#FFD23F}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:400 1.125rem/1.6 AHN,"Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+.wrap{width:100%;max-width:62rem;margin-inline:auto;padding-inline:1.25rem}
+h1,h2,h3,h4,h5{font-weight:800;line-height:1.2;margin:0}
+h1{font-size:clamp(2.125rem,1.4rem + 3.2vw,3.75rem);line-height:1.05;margin-top:1.5rem}
+h2{font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);margin-bottom:1.25rem}
+h3{font-size:clamp(1.375rem,1.2rem + .7vw,1.75rem)}
+h4{font-size:1.25rem;margin-top:1.75rem}
+h5{font-size:1rem;margin-bottom:.5rem}
+p,li,dd,figcaption{max-width:42em}
+p{margin:.5rem 0 1rem}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+main:focus{outline:none}
+section{padding-top:3.5rem}
+[id]{scroll-margin-top:1rem}
+.skip{background:#0D1B2A;text-align:center;--focus:#FFD23F}
+.skip a{display:inline-block;padding:.625rem 1rem;min-height:2.75rem;color:#fff;font-weight:700}
+.top{padding-top:1.5rem}
+.logo{display:inline-flex;align-items:center;gap:.75rem;min-height:3rem;font-weight:700;color:var(--text)}
+.logo img{width:3rem;height:3rem;padding:.5rem;background:#0D1B2A;border-radius:.75rem}
+@media (prefers-color-scheme:dark){.logo img{box-shadow:0 0 0 2px var(--border)}}
+.by{color:var(--muted);font-weight:700;margin-top:1rem}
+.lead{font-size:1.375rem;line-height:1.5}
+.lead strong{background:#FFD23F;color:#0D1B2A;padding:.05em .3em;border-radius:.25rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.first{padding-left:1.5rem;margin:.5rem 0 1.5rem;font-weight:700}
+.first a,.list th a{display:inline-block;padding-block:.375rem}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left;font-weight:700;padding-bottom:.75rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--border)}
+thead th,.scope tr:first-of-type>*{border-top:2px solid var(--text)}
+.scope th{width:9.5rem}
+.list{margin-bottom:3rem}
+.list tbody th{font-weight:700}
+.prio{display:inline-block;font-weight:700;padding:0 .6em;border-radius:999px;border:2px solid var(--border);white-space:nowrap}
+.p-high{background:#FFD23F;color:#0D1B2A;border-color:#0D1B2A}
+.issue{background:var(--surface);border-radius:1.5rem;padding:1.5rem 1.25rem;margin-bottom:2rem}
+.facts{margin:1.25rem 0 0}
+.facts>div{padding:.5rem 0;border-top:1px solid var(--border)}
+.facts dt{font-weight:700;color:var(--muted)}
+.facts dd{margin:0}
+figure{margin:1.25rem 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+figcaption{margin-top:.5rem;color:var(--muted)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9375em}
+:not(pre)>code{background:var(--code);padding:.1em .3em;border-radius:.25rem}
+.small code,.recs code{background:var(--surface)}
+pre{margin:0;background:var(--code);border:1px solid var(--border);border-radius:.5rem;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.codes{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-top:1.25rem}
+.small{padding:1.25rem 0;border-top:1px solid var(--border)}
+.small p{margin:.5rem 0}
+.recs{padding-left:1.5rem;margin:1.25rem 0 0}
+.recs li{padding-bottom:1rem}
+.recs p{margin:.25rem 0}
+.recs li::marker{font-weight:800}
+.plain{padding-left:1.25rem;margin:0}
+.foot{margin-top:4rem;padding-block:1.5rem 2.5rem;color:var(--muted)}
+.foot a{display:inline-block;padding-block:.375rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:48em){
+.wrap{padding-inline:2.5rem}
+.issue{padding:2.25rem}
+.facts>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem}
+}
+@media (max-width:35em){
+.list,.list tbody,.list tr,.list th,.list td,.list caption{display:block;width:auto}
+.list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scope th{width:6.5rem}
+.list tbody th{border:0;padding-bottom:0}
+.list td{border:0;padding-block:.25rem}
+.list tbody tr{border-top:1px solid var(--border);padding-block:.5rem 1rem}
+}
+@media print{:root{--page:#fff;--text:#000;--muted:#333;--link:#000;--surface:#fff;--code:#fff}.skip{display:none}.issue{padding:0}figure,pre,tr{break-inside:avoid}h2,h3,h4,h5{break-after:avoid}}
+@media (forced-colors:active){.logo img{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<div class="skip"><a href="#main">Skip to main content</a></div>
+<header class="wrap top"><a class="logo" href="https://pim-ux.github.io/Portfolio/"><img src="images/logo.svg" width="32" height="32" alt=""><span>Patrícia Magrinho</span></a></header>
+<main id="main" tabindex="-1" class="wrap">
+<h1>MurciaSalud: accessibility review</h1>
+<p class="by">By Patrícia Magrinho · <time datetime="2026-12-23">23 December 2026</time></p>
+
+<section aria-labelledby="summary">
+<h2 id="summary">Summary</h2>
+<p class="lead">The home page has <strong>five WCAG failures</strong>. Three have high priority and affect people who use a keyboard or a screen reader.</p>
+<h3>Fix first</h3>
+<ol class="first">
+<li><a href="#skip-link">Make the skip link visible on focus</a></li>
+<li><a href="#drop-down-lists">Turn the drop-down lists into buttons</a></li>
+<li><a href="#read-more-links">Give each “Leer más” link its own text</a></li>
+</ol>
+<p>There are also <a href="#recommendations">six recommendations</a> and <a href="#contact">two problems to confirm</a> on the contact page. Screen reader tests are still to be done.</p>
+</section>
+
+<section aria-labelledby="scope">
+<h2 id="scope">Scope and method</h2>
+<table class="scope">
+<caption class="vh">Scope and method of the review</caption>
+<tr><th scope="row">Website</th><td><a href="https://www.murciasalud.es/">murciasalud.es</a></td></tr>
+<tr><th scope="row">Type of site</th><td>Health portal of the Region of Murcia (Spain)</td></tr>
+<tr><th scope="row">Pages</th><td>Home page. The contact page is still to be confirmed</td></tr>
+<tr><th scope="row">Standard</th><td>WCAG 2.1, levels A and AA</td></tr>
+<tr><th scope="row">Method</th><td>Keyboard test and review of the page code, focus order, text contrast and headings, with AI support</td></tr>
+</table>
+<p>This is a sample review. It is not a conformance statement for the whole website.</p>
+</section>
+
+<section aria-labelledby="failures">
+<h2 id="failures">Home page: WCAG failures</h2>
+<table class="list" role="table">
+<caption>Five failures, by priority</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Problem</th><th scope="col" role="columnheader">Success criterion</th><th scope="col" role="columnheader">Priority</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><a href="#skip-link">1. The “skip to content” link is not visible on focus</a></th><td role="cell">2.4.7 Focus Visible (AA)</td><td role="cell"><span class="prio p-high">High</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#drop-down-lists">2. The drop-down lists have no role</a></th><td role="cell">4.1.2 Name, Role, Value (A)</td><td role="cell"><span class="prio p-high">High</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#read-more-links">3. “Leer más” links all have the same text</a></th><td role="cell">2.4.4 Link Purpose (In Context) (A)</td><td role="cell"><span class="prio p-high">High</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#image-link">4. The news image opens a larger image, and the link does not say so</a></th><td role="cell">2.4.4 Link Purpose (In Context) (A)</td><td role="cell"><span class="prio p-medium">Medium</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#logo">5. The logo image has no alternative text</a></th><td role="cell">1.1.1 Non-text Content (A)</td><td role="cell"><span class="prio p-low">Low</span></td></tr>
+</tbody>
+</table>
+<article class="issue" id="skip-link" aria-labelledby="skip-link-h">
+<h3 id="skip-link-h">1. The “skip to content” link is not visible on focus</h3>
+<dl class="facts">
+<div><dt>Success criterion</dt><dd><a href="https://www.w3.org/WAI/WCAG21/Understanding/focus-visible">2.4.7 Focus Visible (AA)</a></dd></div>
+<div><dt>Priority</dt><dd><span class="prio p-high">High</span></dd></div>
+<div><dt>Where</dt><dd>First Tab stop of the page</dd></div>
+<div><dt>Who is affected</dt><dd>People who use a keyboard and can see the screen. They do not know that the link exists.</dd></div>
+</dl>
+<h4>Problem</h4>
+<p>The link receives focus and works with Enter, but the page header covers it. Nothing on the screen shows where the focus is.</p>
+<figure><img src="images/skip-link-focus-not-visible.png" width="1280" height="365" loading="lazy" alt="Top of the MurciaSalud home page after pressing Tab once. The logo, the menu and the heading “Actualidad” are visible, but there is no visible skip link and no focus outline."><figcaption>After pressing Tab once. The red label was added for this report. <a href="images/skip-link-focus-not-visible.png">Open the image for problem 1 at full size</a></figcaption></figure>
+<h4>Solution</h4>
+<p>Show the link above the header when it has focus. Keep only one skip link: the page has two.</p>
+<div class="codes">
+<div><h5>Now (simplified)</h5><pre><code>&lt;a class="sr-only sr-only-focusable" href="#main-content"&gt;
+  Saltar al contenido principal
+&lt;/a&gt;</code></pre></div>
+<div><h5>Suggested</h5><pre><code>.sr-only-focusable:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999; /* above the header */
+}</code></pre></div>
+</div>
+</article>
+<article class="issue" id="drop-down-lists" aria-labelledby="drop-down-lists-h">
+<h3 id="drop-down-lists-h">2. The drop-down lists have no role</h3>
+<dl class="facts">
+<div><dt>Success criterion</dt><dd><a href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value">4.1.2 Name, Role, Value (A)</a></dd></div>
+<div><dt>Priority</dt><dd><span class="prio p-high">High</span></dd></div>
+<div><dt>Where</dt><dd>“Áreas de Salud”, “Sanidad ambiental” and four more, near the end of the page</dd></div>
+<div><dt>Who is affected</dt><dd>People who use a screen reader. They do not know that these items open a list.</dd></div>
+</dl>
+<h4>Problem</h4>
+<p>Each list opens from a text element that receives focus, but the code does not say that it is a button.</p>
+<h4>Solution</h4>
+<p>Use a real button, and change <code>aria-expanded</code> to <code>true</code> when the list opens.</p>
+<div class="codes">
+<div><h5>Now (simplified)</h5><pre><code>&lt;li onclick="…"&gt;
+  &lt;span tabindex="0"&gt;Áreas de Salud&lt;/span&gt;
+&lt;/li&gt;</code></pre></div>
+<div><h5>Suggested</h5><pre><code>&lt;button type="button" aria-expanded="false"
+        aria-controls="health-areas"&gt;
+  Áreas de Salud
+&lt;/button&gt;
+&lt;ul id="health-areas" hidden&gt;…&lt;/ul&gt;</code></pre></div>
+</div>
+</article>
+<article class="issue" id="read-more-links" aria-labelledby="read-more-links-h">
+<h3 id="read-more-links-h">3. “Leer más” links all have the same text</h3>
+<dl class="facts">
+<div><dt>Success criterion</dt><dd><a href="https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context">2.4.4 Link Purpose (In Context) (A)</a></dd></div>
+<div><dt>Priority</dt><dd><span class="prio p-high">High</span></dd></div>
+<div><dt>Where</dt><dd>News cards in “Actualidad”</dd></div>
+<div><dt>Who is affected</dt><dd>People who browse by a list of links. They cannot tell the links apart.</dd></div>
+</dl>
+<h4>Problem</h4>
+<p>Each card has a “Leer más” link that leads to a different page. The news title is only in the heading.</p>
+<h4>Solution</h4>
+<p>Put the link on the news title. Another option is <code>aria-label="Leer más: [news title]"</code>.</p>
+<div class="codes">
+<div><h5>Now (simplified)</h5><pre><code>&lt;h4&gt;News title&lt;/h4&gt;
+&lt;p&gt;…&lt;/p&gt;
+&lt;a href="…" aria-label="Leer más"&gt;Leer más&lt;/a&gt;</code></pre></div>
+<div><h5>Suggested</h5><pre><code>&lt;h4&gt;&lt;a href="…"&gt;News title&lt;/a&gt;&lt;/h4&gt;
+&lt;p&gt;…&lt;/p&gt;</code></pre></div>
+</div>
+</article>
+<article class="issue" id="image-link" aria-labelledby="image-link-h">
+<h3 id="image-link-h">4. The news image opens a larger image, and the link does not say so</h3>
+<dl class="facts">
+<div><dt>Success criterion</dt><dd><a href="https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context">2.4.4 Link Purpose (In Context) (A)</a></dd></div>
+<div><dt>Priority</dt><dd><span class="prio p-medium">Medium</span></dd></div>
+<div><dt>Where</dt><dd>News cards in “Actualidad”</dd></div>
+<div><dt>Who is affected</dt><dd>People who use a screen reader. They expect the link to open the news item.</dd></div>
+</dl>
+<h4>Problem</h4>
+<p>The image is a link to the image file. The name of the link is only the description of the photo.</p>
+<figure><img src="images/image-link-and-cookie-banner.png" width="1265" height="560" loading="lazy" alt="News card image with a focus outline around it. The cookie banner covers its lower part."><figcaption>The image link with keyboard focus. The red label was added for this report, and the photos were blurred. <a href="images/image-link-and-cookie-banner.png">Open the image for problem 4 at full size</a></figcaption></figure>
+<h4>Solution</h4>
+<p>Remove the link. If enlarging the image is needed, say it in the name: <code>aria-label="Ampliar imagen: [description]"</code>.</p>
+<div class="codes">
+<div><h5>Now (simplified)</h5><pre><code>&lt;a href="/documents/…/image.jpeg"&gt;
+  &lt;img src="…" alt="Description of the photo"&gt;
+&lt;/a&gt;</code></pre></div>
+<div><h5>Suggested</h5><pre><code>&lt;img src="…" alt="Description of the photo"&gt;</code></pre></div>
+</div>
+</article>
+<article class="issue" id="logo" aria-labelledby="logo-h">
+<h3 id="logo-h">5. The logo image has no alternative text</h3>
+<dl class="facts">
+<div><dt>Success criterion</dt><dd><a href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content">1.1.1 Non-text Content (A)</a></dd></div>
+<div><dt>Priority</dt><dd><span class="prio p-low">Low</span></dd></div>
+<div><dt>Where</dt><dd>Page header</dd></div>
+<div><dt>Who is affected</dt><dd>People who use a screen reader. Some screen readers may announce an unlabelled image.</dd></div>
+</dl>
+<h4>Problem</h4>
+<p>The image has no <code>alt</code> attribute. The impact is small, because the link around it has a name: “Ir a MurciaSalud”.</p>
+<h4>Solution</h4>
+<p>Add an empty <code>alt</code>, because the link already has a name.</p>
+<div class="codes">
+<div><h5>Now (simplified)</h5><pre><code>&lt;a href="…" aria-label="Ir a MurciaSalud"&gt;
+  &lt;img src="…/layout_set_logo"&gt;
+&lt;/a&gt;</code></pre></div>
+<div><h5>Suggested</h5><pre><code>&lt;a href="…" aria-label="Ir a MurciaSalud"&gt;
+  &lt;img src="…/layout_set_logo" alt=""&gt;
+&lt;/a&gt;</code></pre></div>
+</div>
+</article>
+</section>
+
+<section aria-labelledby="contact">
+<h2 id="contact">Contact page: problems to confirm</h2>
+<p>These problems on the <a href="https://www.murciasalud.es/en/web/cuidar-y-paliar/contacto">contact page</a> come from an earlier manual review. They still need to be confirmed on the current version.</p>
+<article class="small"><h3>Required fields are not identified in the code</h3><p><strong>Success criterion:</strong> <a href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships">1.3.1 Info and Relationships (A)</a>, <a href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions">3.3.2 Labels or Instructions (A)</a></p><p><strong>Priority:</strong> <span class="prio p-high">High</span></p><p><strong>Solution:</strong> Add <code>required</code> to each required field and show it in the label.</p></article><article class="small"><h3>Labels are not correctly associated with their fields</h3><p><strong>Success criterion:</strong> <a href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships">1.3.1 Info and Relationships (A)</a>, <a href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value">4.1.2 Name, Role, Value (A)</a></p><p><strong>Priority:</strong> <span class="prio p-high">High</span></p><p><strong>Solution:</strong> Connect each label with <code>for</code> and <code>id</code>. Use <code>aria-describedby</code> only for help or error text.</p></article>
+</section>
+
+<section aria-labelledby="recommendations">
+<h2 id="recommendations">Home page: recommendations</h2>
+<p>These points are not clear WCAG failures.</p>
+<ol class="recs">
+<li><p>The cookie buttons are the last elements in the focus order, after more than 50 others. The banner is visible from the start and covers part of the focused content.</p><p><strong>Suggestion:</strong> Place the banner at the start of the page code.</p></li><li><p>Headings use an <code>aria-level</code> equal to their own level, for example <code>&lt;h1 aria-level=&quot;1&quot;&gt;</code>.</p><p><strong>Suggestion:</strong> Remove <code>aria-level</code>.</p></li><li><p>The <code>h1</code> and the <code>h2</code> are visually hidden.</p><p><strong>Suggestion:</strong> Show a visible main heading.</p></li><li><p>The link in the cookie text is not underlined. Its contrast with the text around it is 4.67:1, above the 3:1 in <a href="https://www.w3.org/WAI/WCAG21/Techniques/general/G183">technique G183</a>.</p><p><strong>Suggestion:</strong> Underline links inside text.</p></li><li><p>There are empty headings in the medical history banner and in the carousel.</p><p><strong>Suggestion:</strong> Remove them or add text.</p></li><li><p>The carousel buttons are named “Ir a la diapositiva 0”, “1”, “2”…</p><p><strong>Suggestion:</strong> Start at 1 and add the title of the slide.</p></li>
+</ol>
+</section>
+
+<section aria-labelledby="to-test">
+<h2 id="to-test">Still to test</h2>
+<ul class="plain">
+<li>NVDA and VoiceOver</li>
+<li>The two problems on the contact page</li>
+<li>Zoom, small screens and text spacing</li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot"><p>© 2026 Patrícia Magrinho · <a href="https://pim-ux.github.io/Portfolio/">Portfolio</a> · <a href="https://github.com/pim-ux/Murciasaludes-Report">This report on GitHub</a></p></footer>
+</body>
+</html>
