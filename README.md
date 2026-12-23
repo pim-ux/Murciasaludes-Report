@@ -6,12 +6,10 @@
 
 ## Scope
 
-| | |
-|---|---|
-| **Website** | [murciasalud.es](https://www.murciasalud.es/), health portal of the Region of Murcia (Spain) |
-| **Pages** | Home page. The contact page is still to be confirmed |
-| **Standard** | WCAG 2.1, levels A and AA |
-| **Method** | Keyboard test and review of the page code, focus order, text contrast and headings, with AI support |
+- **Website:** [murciasalud.es](https://www.murciasalud.es/), health portal of the Region of Murcia (Spain)
+- **Pages:** Home page. The contact page is still to be confirmed
+- **Standard:** WCAG 2.1, levels A and AA
+- **Method:** Keyboard test and review of the page code, focus order, text contrast and headings, with AI support
 
 This is a sample review. It is not a conformance statement for the whole website.
 
@@ -27,11 +25,21 @@ This is a sample review. It is not a conformance statement for the whole website
 
 | Problem | Who is affected | Success criterion | Priority | Solution | Evidence |
 |---|---|---|---|---|---|
-| **The "skip to content" link is not visible when it receives focus.** It works with Enter, but the header covers it | Keyboard users who can see the screen do not know where the focus is or that the link exists | [2.4.7 Focus Visible (AA)](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) | High | On focus, show the link above the header, for example `position: fixed; top: 0; z-index: 9999`. Keep only one skip link: there are two | <img width="400" alt="Home page after pressing Tab once. The skip link has focus but is not visible" src="images/skip-link-focus-not-visible.png"> |
-| **The drop-down lists have no role.** "Áreas de Salud", "Sanidad ambiental" and four more receive focus, but they are `<span tabindex="0">` with no role | Screen reader users do not know that these items open a list | [4.1.2 Name, Role, Value (A)](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | High | Use `<button aria-expanded="false" aria-controls="…">` and update `aria-expanded` when the list opens | |
-| **Links with the same generic text.** Each news card has a "Leer más" link that leads to a different page. The news title is only in the heading | People who browse by a list of links cannot tell them apart | [2.4.4 Link Purpose (In Context) (A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context) | High | Put the link on the news title, or use `aria-label="Leer más: [news title]"` | |
-| **The news image is a link that opens the enlarged image, and its name does not say so.** The link name is only the description of the image | Screen reader users expect to open the news item | [2.4.4 Link Purpose (In Context) (A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context) | Medium | Remove the link. If enlarging the image is needed, name it: `aria-label="Ampliar imagen: [description]"` | <img width="400" alt="News image with keyboard focus. The cookie banner covers the lower part" src="images/image-link-and-cookie-banner.png"> |
-| **The logo image has no `alt`.** The link around it does have a name ("Ir a MurciaSalud") | Some screen readers may announce the image as unlabelled | [1.1.1 Non-text Content (A)](https://www.w3.org/WAI/WCAG21/Understanding/non-text-content) | Low | Add `alt=""`, because the link already has a name | |
+| **The "skip to content" link is not visible when it receives focus.** It works with Enter, but the header covers it | Keyboard users who can see the screen do not know where the focus is or that the link exists | [2.4.7 Focus Visible (AA)](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) | High | On focus, show the link above the header, for example `position: fixed; top: 0; z-index: 9999`. Keep only one skip link: there are two | [Figure 1](#evidence) |
+| **The drop-down lists have no role.** "Áreas de Salud", "Sanidad ambiental" and four more receive focus, but they are `<span tabindex="0">` with no role | Screen reader users do not know that these items open a list | [4.1.2 Name, Role, Value (A)](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | High | Use `<button aria-expanded="false" aria-controls="…">` and update `aria-expanded` when the list opens | Seen in the page code |
+| **Links with the same generic text.** Each news card has a "Leer más" link that leads to a different page. The news title is only in the heading | People who browse by a list of links cannot tell them apart | [2.4.4 Link Purpose (In Context) (A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context) | High | Put the link on the news title, or use `aria-label="Leer más: [news title]"` | Seen in the page code |
+| **The news image is a link that opens the enlarged image, and its name does not say so.** The link name is only the description of the image | Screen reader users expect to open the news item | [2.4.4 Link Purpose (In Context) (A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context) | Medium | Remove the link. If enlarging the image is needed, name it: `aria-label="Ampliar imagen: [description]"` | [Figure 2](#evidence) |
+| **The logo image has no `alt`.** The link around it does have a name ("Ir a MurciaSalud") | Some screen readers may announce the image as unlabelled | [1.1.1 Non-text Content (A)](https://www.w3.org/WAI/WCAG21/Understanding/non-text-content) | Low | Add `alt=""`, because the link already has a name | Seen in the page code |
+
+### Evidence
+
+**Figure 1. After pressing Tab once, the skip link has focus but nothing is visible.**
+
+![Home page after pressing Tab once. The skip link has focus but is not visible](images/skip-link-focus-not-visible.png)
+
+**Figure 2. The focused news image opens the image file. The cookie banner covers part of it. Photos are blurred.**
+
+![News image with keyboard focus. The cookie banner covers the lower part](images/image-link-and-cookie-banner.png)
 
 ## Contact page: problems to confirm
 
