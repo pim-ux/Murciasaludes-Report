@@ -1,62 +1,64 @@
-# Murciasaludes-Report
+# MurciaSalud: accessibility review
 
-**Report Creator:** [Patricia](https://pim-ux.github.io/Portfolio/)
+**Author:** [Patrícia Magrinho](https://pim-ux.github.io/Portfolio/)
 
-**Date:** Tue Nov 05 2024
+**Date:** 23 December 2026
 
 ## Scope
 
-**Website:**   [https://www.murciasalud.es/](https://www.murciasalud.es/)
+| | |
+|---|---|
+| **Website** | [murciasalud.es](https://www.murciasalud.es/), health portal of the Region of Murcia (Spain) |
+| **Pages** | Home page. The contact page is still to be confirmed |
+| **Standard** | WCAG 2.1, levels A and AA |
+| **Method** | Keyboard test and review of the page code, focus order, text contrast and headings, with AI support |
 
-**Scope of the website:** Portal oficial do Servicio Murciano de Salud
-
-**WCAG Version:** 2.1
-
-**Conformance target:** AAA
-
-**Scenarios were tested using:**
-- Keyboard-only interactions
-- VoiceOver and NVDA with Google Chrome
-- Colour Contrast Analyzer
+This is a sample review. It is not a conformance statement for the whole website.
 
 ## Summary
 
-Success Criteria.
-- 0 Passed
-- 6 Failed
+- **Home page:** 5 WCAG failures and 6 recommendations
+- **Contact page:** 2 problems to confirm
+- Screen reader tests are still to be done
 
-## List bug  
+## Home page: WCAG failures
 
-### Homepage
 [View page](https://www.murciasalud.es/)
-<br>
-<br>
 
-| Problem + Description | Success Criteria WACG | Priority | Soluction | Observation |
-| :---         | :---           | :---          | :---         | :---         | 
-| **Cookies are not the first focusable element"** If you are browsing with a keyboard or screen reader, you must scroll through the entire page to accept or close cookies. | [3.2.1: On focus (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks) | High | Add tabindex="0" o the cookie modal and set the focus automatically via JavaScript. Add semantics `div role="dialog" tabindex="0" aria-modal="true" aria-label="Manage Cookies">`| <img width="1196" alt="Modal de cookies" src="https://github.com/user-attachments/assets/5bb6ac13-c890-4459-8dba-c06998cd4611"> |
-| **Missing ‘Skip to main content’ link**  | [2.4.1: Bypass Blocks (level A)](https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks) | Hight | Add a link at the top of each page that allows you to jump directly to the main content `<a href="#conteudo-principal">Saltar para o conteúdo principal</a><main id="conteudo-principal"></main>`| |
-| **`<main>` Inside an Element with Other Semantics** The `<main>` element helps to define the structure of the page and indicates that the main content begins. | [ 1.3.1: Informação e Relações (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html) | High | Replace `<div class="main-content">` with the HTML5 element `<main>`. The `<main>` element must be unique per page and must not be nested within other semantic elements. | |
-| **`lang` definido incorretamente** The content is in Spanish but the `lang` attribute is set to en-GB. | [2.4.1: Bypass Blocks (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks) | Medium | Switch to `<html lang="es-ES>"` | |
-| **Inadequate use of the aria-level** The use `aria-level` is redundant when using an HTML header that already has a defined hierarchy level.| [1.3.1: Info and relationships (level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html) | High | Remove `aria-level` Use headings only. | ![Captura de ecrã 2024-11-06, às 16 22 50](https://github.com/user-attachments/assets/1b4abf05-1a0f-4c88-8d4e-2cf63221db34) |
-| `href` points to an image file  | [1.3.1: Info and relationships (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html) | High  | Remove the link (`<a href="...">`), leave only the `<img>` whith `alt=""` (`alt` empty) as it is a decorative image. | <img width="1086" alt="Captura de ecrã 2024-11-06, às 01 55 07" src="https://github.com/user-attachments/assets/952bbb55-090a-41c3-a451-7eab9e039e84"> |
-| **Card with several links (one in the image and one in the text of the 'leer más' link))** Inconsistent navigation: when you browse through the links, there are 2 different links that lead to the same destination. | [1.3.1: Info and relationships (A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html) | Hight | There should be only one link on the card, and it should cover the entire clickable area, making the whole card clickable  [Exemple](https://www.w3schools.com/bootstrap4/tryit.asp?filename=trybs_card_link&stacked=h)| <img width="1209" alt="Navegação por links com links duplicados" src="https://github.com/user-attachments/assets/a3049fff-9a98-4c05-b6f1-a13cf5cc528d"> |
-| **Visually hidden headers, accessible only to screen readers.**  | [2.4.6: Cabeçalhos e Rótulos (Level AA)](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html) | Medium | The structure and organisation of the content should be understandable to both sighted users and those using screen readers | <img width="1143" alt="Leitor de ecrã titulos escondidos" src="https://github.com/user-attachments/assets/c5f91290-1608-4b68-850c-1e6916a4ed9c"> |
-| **Hyperlinks can only be distinguished from normal text by their colour** Users with impaired vision, such as those who are colour blind, may not notice the colour change or may find that the links are not highlighted enough. | [1.4.1: Use of Color  (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color) | High | Use underlining for links within the body of the text. `<a href=".." class="anchor" > .agora-anchor-text-primary>...</a>` `text-decoration-line:underline; text-decoartion-style:solid; text-decoration-thickness:.094rem; text-decoration-color:#4772d8; text-underline-offset: .388rem;`| <img width="1302" alt="Captura de ecrã 2024-11-06, às 02 09 28" src="https://github.com/user-attachments/assets/dc2b0438-03d6-4995-a11f-433b9e056723">|
+| Problem | Who is affected | Success criterion | Priority | Solution | Evidence |
+|---|---|---|---|---|---|
+| **The "skip to content" link is not visible when it receives focus.** It works with Enter, but the header covers it | Keyboard users who can see the screen do not know where the focus is or that the link exists | [2.4.7 Focus Visible (AA)](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible) | High | On focus, show the link above the header, for example `position: fixed; top: 0; z-index: 9999`. Keep only one skip link: there are two | <img width="400" alt="Home page after pressing Tab once. The skip link has focus but is not visible" src="images/skip-link-focus-not-visible.png"> |
+| **The drop-down lists have no role.** "Áreas de Salud", "Sanidad ambiental" and four more receive focus, but they are `<span tabindex="0">` with no role | Screen reader users do not know that these items open a list | [4.1.2 Name, Role, Value (A)](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | High | Use `<button aria-expanded="false" aria-controls="…">` and update `aria-expanded` when the list opens | |
+| **Links with the same generic text.** Each news card has a "Leer más" link that leads to a different page. The news title is only in the heading | People who browse by a list of links cannot tell them apart | [2.4.4 Link Purpose (In Context) (A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context) | High | Put the link on the news title, or use `aria-label="Leer más: [news title]"` | |
+| **The news image is a link that opens the enlarged image, and its name does not say so.** The link name is only the description of the image | Screen reader users expect to open the news item | [2.4.4 Link Purpose (In Context) (A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context) | Medium | Remove the link. If enlarging the image is needed, name it: `aria-label="Ampliar imagen: [description]"` | <img width="400" alt="News image with keyboard focus. The cookie banner covers the lower part" src="images/image-link-and-cookie-banner.png"> |
+| **The logo image has no `alt`.** The link around it does have a name ("Ir a MurciaSalud") | Some screen readers may announce the image as unlabelled | [1.1.1 Non-text Content (A)](https://www.w3.org/WAI/WCAG21/Understanding/non-text-content) | Low | Add `alt=""`, because the link already has a name | |
 
-<br>
-<br>
+## Contact page: problems to confirm
 
-### Contacto
 [View page](https://www.murciasalud.es/en/web/cuidar-y-paliar/contacto)
-<br>
-<br>
 
-| Problem + Description | Success Criteria | Priority | Soluction | Observation |
-| :---         | :---           | :---          | :---         | :---         | 
-| **Missing required**  | [1.3.1: Info and Relationships  (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html) | Hight | Add required to the input field `<input class="ddm-field-text form-control" name="NombreYApellidos" type="text" required id="formInput_0">`| |
-| **Incorrect association between label and input**  | [1.3.1: Info and Relationships  (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html) | High | The use of `aria-describedby` s helpful for associating error messages or additional information with a field. However, the relationship between the input and its label must be established using the for attribute in the `<label>` element and the id attribute  `<input>` element.||
+These problems come from an earlier manual review and still need to be confirmed on the current version.
 
+| Problem | Who is affected | Success criterion | Priority | Solution | Evidence |
+|---|---|---|---|---|---|
+| **Required fields are not identified in the code** | Screen reader users find out only after an error | [1.3.1 Info and Relationships (A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships), [3.3.2 Labels or Instructions (A)](https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions) | High | Add `required` to each required field and show it in the label | To add |
+| **Labels are not correctly associated with their fields** | Screen reader users do not hear the name of the field | [1.3.1 Info and Relationships (A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships), [4.1.2 Name, Role, Value (A)](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value) | High | Connect each label with `for` and `id`. Use `aria-describedby` only for help or error text | To add |
 
+## Home page: recommendations
 
+These points are not clear WCAG failures.
 
+| Observation | Suggestion |
+|---|---|
+| The cookie buttons are the last elements in the focus order (after more than 50 others), although the banner is visible from the start and covers part of the focused content | Place the banner at the start of the page code |
+| Headings use an `aria-level` equal to their own level, for example `<h1 aria-level="1">` | Remove `aria-level` |
+| The `h1` and `h2` are visually hidden | Show a visible main heading |
+| The link inside the cookie text is not underlined. Its contrast with the surrounding text is 4.67:1, above the 3:1 in [technique G183](https://www.w3.org/WAI/WCAG21/Techniques/general/G183) | Underline links inside text |
+| There are empty headings: `<h3></h3>` in the medical history banner and in the carousel | Remove them or add text |
+| The carousel buttons are named "Ir a la diapositiva 0", "1", "2"… | Start at 1 and add the slide title |
+
+## Still to test
+
+- NVDA and VoiceOver
+- The two problems on the contact page
+- Zoom, small screens and text spacing
