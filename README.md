@@ -6,10 +6,28 @@
 
 ## Scope
 
-- **Website:** [murciasalud.es](https://www.murciasalud.es/), health portal of the Region of Murcia (Spain)
-- **Pages:** Home page. The contact page is still to be confirmed
-- **Standard:** WCAG 2.1, levels A and AA
-- **Method:** Keyboard test and review of the page code, focus order, text contrast and headings, with AI support
+<table>
+  <tr>
+    <th scope="row" align="left">Website</th>
+    <td><a href="https://www.murciasalud.es/">murciasalud.es</a></td>
+  </tr>
+  <tr>
+    <th scope="row" align="left">Type of site</th>
+    <td>Health portal of the Region of Murcia (Spain)</td>
+  </tr>
+  <tr>
+    <th scope="row" align="left">Pages</th>
+    <td>Home page. The contact page is still to be confirmed</td>
+  </tr>
+  <tr>
+    <th scope="row" align="left">Standard</th>
+    <td>WCAG 2.1, levels A and AA</td>
+  </tr>
+  <tr>
+    <th scope="row" align="left">Method</th>
+    <td>Keyboard test and review of the page code, focus order, text contrast and headings, with AI support</td>
+  </tr>
+</table>
 
 This is a sample review. It is not a conformance statement for the whole website.
 
